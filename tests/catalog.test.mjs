@@ -41,3 +41,23 @@ test("Varios 2 Word import retains all 83 songs and valid chord anchors",()=>{
    }
  }
 });
+
+test("Christmas photo import contains both songs with valid chord anchors",()=>{
+ const base=path.join(root,"public","catalog");
+ const manifest=JSON.parse(fs.readFileSync(path.join(base,"manifest.json"),"utf8"));
+ const songs=manifest.parts.flatMap(name=>JSON.parse(fs.readFileSync(path.join(base,name),"utf8")));
+ for(const id of ["foto-navidad-remix-1340","foto-navidad-nace-la-verdad"]){
+   const song=songs.find(s=>s.id===id);
+   assert.ok(song,id);
+   assert.equal(song.section,"Navidad");
+   assert.ok(song.lines.some(l=>l.text&&l.chords.length));
+   for(const line of song.lines){
+     assert.equal(typeof line.text,"string");
+     assert.ok(Array.isArray(line.chords));
+     for(const c of line.chords){
+       assert.ok(Number.isInteger(c.index)&&c.index>=0&&c.index<=Array.from(line.text).length,id);
+       assert.ok(typeof c.symbol==="string"&&c.symbol.trim(),id);
+     }
+   }
+ }
+});
