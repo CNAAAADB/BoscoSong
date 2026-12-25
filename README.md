@@ -4,7 +4,7 @@ Cancionero colaborativo para coros y músicos. **React + Vite + GitHub Pages** p
 
 ## Consultar canciones
 
-La biblioteca inicial de 1.419 canciones se descarga automáticamente de los JSON estáticos en `public/catalog/`. Cualquiera puede buscar por letra, título o sección y visualizar las letras, acordes y guía de piano, transportarlos por semitonos, cambiar el tamaño de letra o usar la pantalla completa y el desplazamiento automático.
+La biblioteca inicial de 1.440 canciones se descarga automáticamente de los JSON estáticos en `public/catalog/`. Cualquiera puede buscar por letra, título o sección y visualizar las letras, acordes y guía de piano, transportarlos por semitonos, cambiar el tamaño de letra o usar la pantalla completa y el desplazamiento automático.
 
 ## Cuentas y permisos
 
